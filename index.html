@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clyptus Software Solutions Pvt.Ltd - Payroll Portal</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --info: #3b82f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: var(--text-muted);
+        }
+
+        /* Form Styles */
+        .form-section {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .grid-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 640px) {
+            .grid-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        input, select {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Salary Slider Styles */
+        .slider-container {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .slider-value {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            background: #cbd5e1;
+            border-radius: 5px;
+            outline: none;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+
+        .salary-breakdown-live {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .breakdown-item {
+            background: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Indicator Labels */
+        .indicator {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .indicator-red { background: #fee2e2; color: #b91c1c; }
+        .indicator-green { background: #dcfce7; color: #15803d; }
+        .indicator-blue { background: #dbeafe; color: #1d4ed8; }
+
+        /* Buttons */
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-secondary { background: #e2e8f0; color: var(--text-main); }
+        .btn-secondary:hover { background: #cbd5e1; }
+
+        /* Payslip Preview Styles */
+        .preview-section {
+            position: sticky;
+            top: 20px;
+        }
+
+        #payslip-container {
+            background: white;
+            padding: 0; /* Handled by internal styles for print accuracy */
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* EXACT PAYSLIP LAYOUT */
+        .payslip-wrapper {
+            background-color: #ffffff !important;
+            color: #000000 !important;
+            width: 100%;
+            min-height: 500px;
+            padding: 40px;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Ensure borders are sharp for pdf capture */
+        .payslip-table {
+            border: 2px solid #000000 !important;
+        }
+        .payslip-table td {
+            border-bottom: 1px solid #000000 !important;
+            border-right: 1px solid #000000 !important;
+        }
+
+        .payslip-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .payslip-header h2 {
+            font-size: 18px;
+            text-decoration: underline;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .payslip-date {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .payslip-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 1.5px solid black;
+        }
+
+        .payslip-table td {
+            border-bottom: 1px solid black;
+            border-right: 1px solid black;
+            padding: 8px 10px;
+            vertical-align: top;
+            color: black !important;
+        }
+
+        .payslip-table td:last-child {
+            border-right: none;
+        }
+
+        .payslip-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .label-bold { font-weight: bold; color: #000000 !important; }
+        .text-right { text-align: right; }
+        .bg-grey { background-color: #f0f0f0 !important; color: #000000 !important; }
+        .hidden { display: none !important; }
+
+        .payslip-footer {
+            margin-top: 20px;
+            font-weight: 500;
+            color: #000000 !important;
+        }
+
+        .payslip-footer div {
+            margin-bottom: 5px;
+        }
+
+        /* Hide specific rows if amount is zero */
+        .hidden { display: none; }
+
+        /* Media Print Optimization */
+        @media print {
+            @page {
+                size: A4;
+                margin: 15mm;
+            }
+            body { 
+                background: white !important; 
+                padding: 0 !important; 
+                margin: 0 !important; 
+                width: 100%;
+            }
+            .form-section, .btn-container, .header, #attendanceIndicator { 
+                display: none !important; 
+            }
+            .container { 
+                display: block !important; 
+                max-width: none !important;
+                margin: 0 !important;
+            }
+            .preview-section { 
+                position: static !important; 
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            #payslip-container { 
+                box-shadow: none !important; 
+                border: none !important; 
+                width: 100% !important;
+            }
+            .payslip-wrapper { 
+                padding: 0px !important; 
+                width: 100% !important;
+                min-height: auto !important;
+            }
+
+            /* Table optimization for print */
+            thead { display: table-header-group; }
+            tfoot { display: table-footer-group; }
+            tr { page-break-inside: avoid; break-inside: avoid; }
+
+            /* Force table borders to show in print */
+            .payslip-table {
+                border: 1.5px solid black !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                width: 100%;
+            }
+            .payslip-table td {
+                border-bottom: 1px solid black !important;
+                border-right: 1px solid black !important;
+            }
+            .bg-grey {
+                background-color: #f0f0f0 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Clyptus Software Solutions Pvt.Ltd</h1>
+    <p>Corporate Payroll & Salary Statement Generator</p>
+</div>
+
+<div class="container">
+    <!-- INPUT FORM -->
+    <div class="form-section">
+        <form id="payrollForm">
+            <!-- Employee Details -->
+            <div class="section-title">👤 Employee Details</div>
+            <div class="grid-form">
+                <div class="form-group">
+                    <label>Employee Name*</label>
+                    <input type="text" id="employeeName" placeholder="Enter full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Employee Code</label>
+                    <input type="text" id="employeeCode" placeholder="EMP001">
+                </div>
+                <div class="form-group">
+                    <label>Designation</label>
+                    <input type="text" id="designation" placeholder="e.g. Software Engineer">
+                </div>
+                <div class="form-group">
+                    <label>Date of Joining</label>
+                    <input type="date" id="doj">
+                </div>
+                <div class="form-group">
+                    <label>Bank Name & Branch</label>
+                    <input type="text" id="bankName" placeholder="SBI - Koramangala">
+                </div>
+                <div class="form-group">
+                    <label>Account Number</label>
+                    <input type="text" id="accNumber" placeholder="XXXX XXXX XXXX">
+                </div>
+                <div class="form-group">
+                    <label>IFSC Code</label>
+                    <input type="text" id="ifscCode" placeholder="SBIN000XXXX">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>UAN Number</label>
+                    <input type="text" id="uanNumber" placeholder="Universal Account Number">
+                </div>
+            </div>
+
+            <!-- Salary Details -->
+            <div class="section-title">💰 Salary Details</div>
+            <div class="grid-form">
+                <div class="form-group">
+                    <label>Annual CTC*</label>
+                    <input type="number" id="ctcInput" value="600000" placeholder="e.g. 600000" required>
+                </div>
+                <div class="form-group">
+                    <label>City Type</label>
+                    <select id="cityType">
+                        <option value="metro">Metro (50% HRA)</option>
+                        <option value="non-metro">Non-Metro (40% HRA)</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label>Basic % of CTC</label>
+                    <div class="slider-container">
+                        <div class="slider-header">
+                            <span id="basicPercentLabel">50%</span>
+                            <input type="number" id="basicPercentInput" value="50" min="20" max="70" style="width: 60px; padding: 4px;">
+                        </div>
+                        <input type="range" id="basicPercentSlider" min="20" max="70" value="50">
+                        <div class="salary-breakdown-live">
+                            <div class="breakdown-item"><span>Basic:</span> <span id="liveBasic">0</span></div>
+                            <div class="breakdown-item"><span>HRA:</span> <span id="liveHra">0</span></div>
+                            <div class="breakdown-item"><span>LTA:</span> <span id="liveLta">0</span></div>
+                            <div class="breakdown-item"><span>Special:</span> <span id="liveSpecial">0</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Variable Pay (Monthly)</label>
+                    <input type="number" id="variableComponent" value="0">
+                </div>
+                <div class="form-group">
+                    <label>Travel Allowance (%)</label>
+                    <input type="number" id="travelPercentInput" value="8.33" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Payment Mode</label>
+                    <select id="paymentMode">
+                        <option value="NEFT">NEFT</option>
+                        <option value="CHEQUE">CHEQUE</option>
+                        <option value="CASH">CASH</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Payment Date</label>
+                    <input type="date" id="paymentDate">
+                </div>
+                <div class="form-group">
+                    <label>Payslip Month & Year</label>
+                    <div style="display: flex; gap: 5px;">
+                        <select id="monthSelect" style="flex: 2;"></select>
+                        <input type="number" id="yearSelect" value="2026" style="flex: 1;">
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label>Custom Header Title (Optional Override)</label>
+                    <input type="text" id="customTitleOverride" placeholder="e.g. PERFORMANCE BONUS APRIL 2026">
+                </div>
+            </div>
+
+            <!-- Attendance Details -->
+            <div class="section-title">📅 Attendance Details</div>
+            <div class="grid-form">
+                <div class="form-group">
+                    <label>Total Working Days</label>
+                    <input type="number" id="totalWorkingDays" value="31">
+                </div>
+                <div class="form-group">
+                    <label>Present Days</label>
+                    <input type="number" id="presentDays" value="30">
+                </div>
+                <div class="form-group">
+                    <label>Leave Approved Days</label>
+                    <input type="number" id="leaveApprovedDays" value="0">
+                </div>
+                <div class="form-group">
+                    <label>Payable Days</label>
+                    <input type="number" id="payableDays" value="30" readonly style="background: #f1f5f9; font-weight: bold;">
+                </div>
+                <div class="form-group">
+                    <label>Attendance Status</label>
+                    <div id="attendanceIndicator" class="indicator indicator-blue">✅ Full Month Paid</div>
+                </div>
+                <div class="form-group">
+                    <label>LOP Days (Auto)</label>
+                    <input type="number" id="lopDays" value="0" readonly style="background: #f8fafc;">
+                </div>
+                <div class="form-group">
+                    <label>OT Hours (Manual)</label>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <input type="number" id="otHours" value="0" step="0.5" style="flex: 1;">
+                        <div id="liveOtRate" style="font-size: 11px; color: #475569; background: #f1f5f9; padding: 6px; border-radius: 6px; border: 1px solid #cbd5e1; min-width: 110px; line-height: 1.2;">
+                            Rate: 0/hr<br>
+                            Pay: 0
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fixed Deductions Section -->
+            <div class="section-title">💸 Fixed Deductions</div>
+            <div class="grid-form">
+                <div class="form-group">
+                    <label>Employee PF (Manual)</label>
+                    <input type="number" id="manualPf" value="1800">
+                </div>
+                <div class="form-group">
+                    <label>Professional Tax (PT)</label>
+                    <input type="number" id="manualPt" value="200">
+                </div>
+            </div>
+
+            <!-- Deductions Overrides -->
+            <div class="section-title">🛡️ Insurance & Tax Adjustments</div>
+            <div class="grid-form">
+                <div class="form-group full-width">
+                    <label>TDS Option</label>
+                    <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 8px;">
+                        <select id="tdsMode" style="width: auto; padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                            <option value="auto">Auto (FY 24-25 Regime)</option>
+                            <option value="manual">Manual % of Total Earnings</option>
+                        </select>
+                        <span id="tdsPercentDisplay" style="font-weight: 700; color: var(--primary); font-size: 1.1rem; min-width: 50px;">0%</span>
+                    </div>
+                    <div id="tdsSliderContainer" style="opacity: 0.5; pointer-events: none; transition: all 0.2s;">
+                        <input type="range" id="tdsPercentSlider" min="0" max="30" step="0.1" value="0" style="width: 100%;">
+                        <div style="display: flex; justify-content: space-between; font-size: 11px; color: #64748b; margin-top: 4px; font-weight: 500;">
+                            <span>0%</span>
+                            <span>7.5%</span>
+                            <span>15%</span>
+                            <span>22.5%</span>
+                            <span>30%</span>
+                        </div>
+                    </div>
+                    <!-- New TDS Breakdown Display -->
+                    <div id="tdsBreakdownDisplay" style="margin-top: 15px; padding: 10px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 12px; display: none;">
+                        <div style="font-weight: 700; color: #1e293b; margin-bottom: 8px; display: flex; justify-content: space-between;">
+                            <span>TDS CALCULATION SUMMARY</span>
+                            <span id="tdsSummaryMonthly" style="color: var(--primary);">0/mo</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                            <div class="tax-info-item">Earned Gross: <span id="tdsEarnedGross">0</span></div>
+                            <div class="tax-info-item">Annual Gross: <span id="tdsAnnualGross">0</span></div>
+                            <div class="tax-info-item">Base Tax: <span id="tdsBaseTax">0</span></div>
+                            <div class="tax-info-item">Education Cess: <span id="tdsEduCess">0</span></div>
+                            <div class="tax-info-item" style="grid-column: span 2; font-weight: 600; border-top: 1px dashed #cbd5e1; padding-top: 4px;">Total Tax (Annual): <span id="tdsTotalTaxAnn">0</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button type="button" id="resetBtn" class="btn btn-secondary">Reset</button>
+                <button type="submit" class="btn btn-primary">Generate Payslip</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- PREVIEW SECTION -->
+    <div class="preview-section">
+        <div id="payslip-container">
+            <div class="payslip-wrapper" id="print-area">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr>
+                            <td>
+                                <div class="payslip-header" style="margin-bottom: 10px;">
+                                    <h2 id="payslipTitle" style="margin-bottom: 5px;">PAYSLIP FOR THE MONTH OF [MONTH] [YEAR]</h2>
+                                    <div class="payslip-date" style="text-align: right; margin-bottom: 10px;">
+                                        Dated: <span id="outPaymentDate"></span>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <table class="payslip-table">
+                                    <tr>
+                                        <td width="25%"><span class="label-bold">Name</span></td>
+                                        <td width="25%"><span id="outName"></span></td>
+                                        <td width="25%"><span class="label-bold">No. of Working Days</span></td>
+                                        <td width="25%" class="text-right"><span id="outWorkingDays"></span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="label-bold">Designation</span></td>
+                                        <td><span id="outDesignation"></span></td>
+                                        <td><span class="label-bold">No. of Present Days</span></td>
+                                        <td class="text-right"><span id="outPresentDays"></span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="label-bold">UAN Number</span></td>
+                                        <td><span id="outUan"></span></td>
+                                        <td><span class="label-bold">OT Hours</span></td>
+                                        <td class="text-right"><span id="outOTHeader">0</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="label-bold">Date of Joining</span></td>
+                                        <td><span id="outDoj"></span></td>
+                                        <td><span class="label-bold">Leaves</span></td>
+                                        <td class="text-right"><span id="outLeaves"></span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="label-bold">Emp Code</span></td>
+                                        <td><span id="outEmpCode"></span></td>
+                                        <td><span class="label-bold">LOP Days</span></td>
+                                        <td class="text-right"><span id="outLopDays"></span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="label-bold">Bank Acc No</span></td>
+                                        <td><span id="outAccNo"></span></td>
+                                        <td><span class="label-bold">No. of Payable Days</span></td>
+                                        <td class="text-right"><span id="outPayableDays"></span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="label-bold">Bank / Branch</span></td>
+                                        <td><span id="outBankName"></span></td>
+                                        <td><span class="label-bold">IFSC Code</span></td>
+                                        <td class="text-right"><span id="outIfsc"></span></td>
+                                    </tr>
+
+
+                                    <!-- Earnings and Deductions Header -->
+                                    <tr class="bg-grey">
+                                        <td><span class="label-bold">EARNINGS</span></td>
+                                        <td class="text-right"><span class="label-bold">Rs</span></td>
+                                        <td><span class="label-bold">DEDUCTIONS</span></td>
+                                        <td class="text-right"><span class="label-bold">Rs</span></td>
+                                    </tr>
+
+                                    <!-- Components -->
+                                    <tr>
+                                        <td><span class="label-bold">BASIC</span></td>
+                                        <td class="text-right"><span id="outBasic"></span></td>
+                                        <td><span class="label-bold">PT</span></td>
+                                        <td class="text-right"><span id="outPt"></span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="label-bold">HRA</span></td>
+                                        <td class="text-right"><span id="outHra"></span></td>
+                                        <td><span class="label-bold">Employee PF</span></td>
+                                        <td class="text-right"><span id="outPf"></span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="label-bold">TRAVEL ALLOWANCE</span></td>
+                                        <td class="text-right"><span id="outLta"></span></td>
+                                        <td><span class="label-bold">TDS</span></td>
+                                        <td class="text-right"><span id="outTds"></span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="label-bold">SPECIAL ALLOWANCE</span></td>
+                                        <td class="text-right"><span id="outSpecial"></span></td>
+                                        <td><span class="label-bold">Employer PF</span></td>
+                                        <td class="text-right"><span id="outEmployerPf"></span></td>
+                                    </tr>
+                                    
+                                    <!-- LOP / OT Rows -->
+                                    <tr id="otRow">
+                                        <td><span class="label-bold">OT AMOUNT (<span id="outOtHours">0</span> Hrs)</span></td>
+                                        <td class="text-right"><span id="outOtAmount"></span></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr id="esiRow">
+                                        <td></td>
+                                        <td></td>
+                                        <td>ESI</td>
+                                        <td class="text-right"><span id="outEsi"></span></td>
+                                    </tr>
+
+                                    <tr id="lopRow">
+                                        <td></td>
+                                        <td></td>
+                                        <td><span class="label-bold">LOP DEDUCTION</span></td>
+                                        <td class="text-right" style="color: red;"><span id="outLopDeduction"></span></td>
+                                    </tr>
+
+                                    <!-- Totals -->
+                                    <tr>
+                                        <td><span class="label-bold">Earned Gross (A) Rs.</span></td>
+                                        <td class="text-right"><span class="label-bold" id="outTotalEarnings"></span></td>
+                                        <td><span class="label-bold">Total Deductions (B) Rs.</span></td>
+                                        <td class="text-right"><span class="label-bold" id="outTotalDeductions"></span></td>
+                                    </tr>
+                                    <tr class="bg-grey">
+                                        <td><span class="label-bold">Fixed Gross (CTC) Rs.</span></td>
+                                        <td class="text-right"><span class="label-bold" id="outTotalGross"></span></td>
+                                        <td><span class="label-bold">NET SALARY (A-B) Rs.</span></td>
+                                        <td class="text-right"><span class="label-bold" id="outNetSalary" style="font-size: 1.1rem; color: var(--primary-dark);"></span></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="4">
+                                            <div style="padding-top: 10px; border-top: 1px solid #eee; font-style: italic;">
+                                                <span class="label-bold">Net Salary in Words:</span> <span id="outNetSalaryInWords" style="font-size: 0.85rem;"></span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td>
+                                <div class="payslip-footer" style="margin-top: 20px; border-top: 1px dashed #ccc; padding-top: 10px;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                                        <div>
+                                            <div>Payment Mode : <span id="outPaymentMode" style="text-transform: uppercase;"></span></div>
+                                            <div>Payment Date : <span id="outFinalPaymentDate"></span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <div style="text-align: center; margin-top: 15px; font-size: 0.75rem;">
+                    <div style="font-weight: 600; margin-bottom: 5px;">This is a system generated payslip and does not require signature.</div>
+                    <div style="border-top: 1px solid #000; padding-top: 5px; color: #000; font-weight: 600; font-size: 7.5px;">
+                        Regd. Office: 12A01A, 13th Floor, Manjeera Trinity Corporate, JNTU - Hitech City Road, Kukatpally Housing Board Colony, Kukatpally, Hyderabad, Telangana – 500072, India<br>
+                        CIN: U72200AP2014PTC095175
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button type="button" id="printViaBrowser" class="btn btn-secondary" style="margin-top: 20px; width: 100%; font-size: 1.2rem; padding: 15px; font-weight: bold;">
+                🖨️ Print / Save as PDF
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Constants & State
+    const months = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+    
+    // Elements
+    const form = document.getElementById('payrollForm');
+    const ctcInput = document.getElementById('ctcInput');
+    const basicPercentSlider = document.getElementById('basicPercentSlider');
+    const basicPercentInput = document.getElementById('basicPercentInput');
+    const basicPercentLabel = document.getElementById('basicPercentLabel');
+    const cityType = document.getElementById('cityType');
+    const monthSelect = document.getElementById('monthSelect');
+    
+    // TDS Elements
+    const tdsMode = document.getElementById('tdsMode');
+    const tdsSliderContainer = document.getElementById('tdsSliderContainer');
+    const tdsPercentSlider = document.getElementById('tdsPercentSlider');
+    const tdsPercentDisplay = document.getElementById('tdsPercentDisplay');
+
+    const totalWorkingDaysInput = document.getElementById('totalWorkingDays');
+    const presentDaysInput = document.getElementById('presentDays');
+    const leaveApprovedDaysInput = document.getElementById('leaveApprovedDays');
+    const payableDaysInput = document.getElementById('payableDays');
+    const lopDaysInput = document.getElementById('lopDays');
+    const otHoursInput = document.getElementById('otHours');
+    const attendanceIndicator = document.getElementById('attendanceIndicator');
+
+    // Init Logic
+    function initialize() {
+        // Populating Month Select
+        months.forEach((m, i) => {
+            const opt = document.createElement('option');
+            opt.value = m;
+            opt.textContent = m;
+            if(i === new Date().getMonth()) opt.selected = true;
+            monthSelect.appendChild(opt);
+        });
+
+        // Set default dates
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('paymentDate').value = today;
+        document.getElementById('doj').value = '2024-01-01';
+        
+        // Initial Calculation
+        calculateEverything();
+    }
+
+    // Number Formatting
+    const valFormatter = new Intl.NumberFormat('en-IN', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+    });
+
+    const formatCurrency = (amount) => valFormatter.format(amount || 0);
+
+    function numberToWords(amount) {
+        if (!amount || amount === 0) return "Zero";
+        
+        const singleDigits = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
+        const teenDigits = ["Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
+        const doubleDigits = ["", "Ten", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+        
+        function convertChunk(n) {
+            let res = "";
+            if (n >= 100) {
+                res += singleDigits[Math.floor(n / 100)] + " Hundred ";
+                n %= 100;
+            }
+            if (n >= 20) {
+                res += doubleDigits[Math.floor(n / 10)] + " ";
+                n %= 10;
+            } else if (n >= 10) {
+                res += teenDigits[n - 10] + " ";
+                n = 0;
+            }
+            if (n > 0) {
+                res += singleDigits[n] + " ";
+            }
+            return res.trim();
+        }
+
+        let words = "";
+        let num = Math.floor(amount);
+        
+        if (num >= 10000000) {
+            words += convertChunk(Math.floor(num / 10000000)) + " Crore ";
+            num %= 10000000;
+        }
+        if (num >= 100000) {
+            words += convertChunk(Math.floor(num / 100000)) + " Lakh ";
+            num %= 100000;
+        }
+        if (num >= 1000) {
+            words += convertChunk(Math.floor(num / 1000)) + " Thousand ";
+            num %= 1000;
+        }
+        if (num > 0) {
+            words += convertChunk(num);
+        }
+        
+        return words.trim() + " Rupees";
+    }
+
+    // TDS Calculation - User Defined Custom Slabs based on Annual CTC (Z)
+    function calculateTDS(Z) {
+        let baseTax = 0;
+
+        if (Z <= 400000) baseTax = 0;
+        else if (Z <= 800000) baseTax = (Z - 400000) * 0.05;
+        else if (Z <= 1200000) baseTax = 20000 + (Z - 800000) * 0.10;
+        else if (Z <= 1600000) baseTax = 60000 + (Z - 1200000) * 0.15;
+        else if (Z <= 2000000) baseTax = 120000 + (Z - 1600000) * 0.20;
+        else if (Z <= 2400000) baseTax = 200000 + (Z - 2000000) * 0.25;
+        else baseTax = 300000 + (Z - 2400000) * 0.30;
+
+        const educationCess = 0; // User formula didn't specify cess
+        const totalTax = baseTax + educationCess;
+        const monthlyTDS = Math.ceil(totalTax / 12);
+
+        return {
+            annualCTC: Z,
+            baseTax,
+            educationCess,
+            totalTax,
+            monthlyTDS
+        };
+    }
+
+    // Main Calculator
+    function calculateEverything() {
+        // 1. Inputs
+        const Z = parseFloat(ctcInput.value) || 0; // Annual CTC
+        const ctc = Z;
+        const basicPercentValue = parseFloat(basicPercentSlider.value) / 100;
+        const travelPercentValue = (parseFloat(document.getElementById('travelPercentInput').value) || 8.33) / 100;
+        
+        // Manual Deductions
+        const manualPf = parseFloat(document.getElementById('manualPf').value) || 0;
+        const manualPt = parseFloat(document.getElementById('manualPt').value) || 0;
+
+        // 2. Attendance
+        const totalW = parseFloat(totalWorkingDaysInput.value) || 31;
+        const present = parseFloat(presentDaysInput.value) || 0;
+        const leaveApp = parseFloat(leaveApprovedDaysInput.value) || 0;
+        
+        const F = present + leaveApp; // Days Worked
+        payableDaysInput.value = F;
+
+        const lopDays = Math.max(0, totalW - F);
+        const otHours = parseFloat(otHoursInput.value) || 0;
+
+        // 3. User Formulas (Wage Register Engine)
+        // ROUNDUP(..., 0) -> Math.ceil
+        
+        // BASIC WAGES (Column H): 50% of Annual CTC, prorated for days worked
+        const basicPay = Math.ceil(basicPercentValue * Z / 12 / totalW * F);
+        
+        // HRA (Column I): 50% of Basic Wages
+        const hraPay = Math.ceil(basicPay * 0.5);
+        
+        // TRAVEL ALLOWANCE (Column J): 8.33% of Basic Wages
+        const ltaPay = Math.ceil(basicPay * travelPercentValue);
+        
+        // SPECIAL / OTHER ALLOWANCE (Column M): Monthly CTC entitlement minus Basic + HRA + Travel (balancing figure)
+        const specialPay = Math.ceil((Z / 12 * F / totalW) - (basicPay + hraPay + ltaPay));
+
+        // 4. Adjustments (OT)
+        // Keep existing OT logic but could be adjusted if user provide specific OT formula
+        const grossSalaryMonthly = (ctc / 12);
+        const hourlyRate = (grossSalaryMonthly / totalW) / 8;
+        const otRate = hourlyRate * 1.5;
+        const otAmount = otHours > 0 ? Math.ceil(otHours * otRate) : 0;
+        
+        // GROSS EARNINGS (Column O)
+        const totalEarningsValue = basicPay + hraPay + ltaPay + specialPay;
+        
+        // 5. Deductions
+        const pf = manualPf;
+        const pt = manualPt;
+        
+        // TDS Calculation
+        const tdsResult = calculateTDS(Z);
+        
+        let tdsFinal = 0;
+        const breakdownEl = document.getElementById('tdsBreakdownDisplay');
+        
+        if (tdsMode.value === 'auto') {
+            tdsFinal = tdsResult.monthlyTDS;
+            tdsSliderContainer.style.opacity = "0.5";
+            tdsSliderContainer.style.pointerEvents = "none";
+            breakdownEl.style.display = "block";
+            
+            document.getElementById('tdsEarnedGross').textContent = formatCurrency(totalEarningsValue);
+            document.getElementById('tdsAnnualGross').textContent = formatCurrency(Z);
+            document.getElementById('tdsBaseTax').textContent = formatCurrency(tdsResult.baseTax);
+            document.getElementById('tdsEduCess').textContent = formatCurrency(tdsResult.educationCess);
+            document.getElementById('tdsTotalTaxAnn').textContent = formatCurrency(tdsResult.totalTax);
+            
+            document.getElementById('tdsSummaryMonthly').textContent = formatCurrency(tdsResult.monthlyTDS) + "/mo";
+        } else {
+            const tdsRate = parseFloat(tdsPercentSlider.value) || 0;
+            tdsFinal = Math.ceil(totalEarningsValue * (tdsRate / 100));
+            tdsSliderContainer.style.opacity = "1";
+            tdsSliderContainer.style.pointerEvents = "all";
+            breakdownEl.style.display = "none";
+        }
+
+        // TOTAL DEDUCTIONS (Column V)
+        const empPf = 1800;
+        const displayTotalDeductions = pf + pt + tdsFinal + empPf;
+        
+        // NET AMOUNT PAID (Column W)
+        const netSalaryValue = totalEarningsValue + otAmount - displayTotalDeductions;
+        
+        // 6. UI Updates and Indicators
+        if (lopDays > 0) {
+            lopDaysInput.value = lopDays;
+            attendanceIndicator.textContent = `⚠ LOP: ${lopDays} days deducted`;
+            attendanceIndicator.className = "indicator indicator-red";
+        } else if (otHours > 0) {
+            lopDaysInput.value = 0;
+            attendanceIndicator.textContent = `✅ OT Units: ${otHours} added`;
+            attendanceIndicator.className = "indicator indicator-green";
+        } else {
+            lopDaysInput.value = 0;
+            attendanceIndicator.textContent = "✅ Full Month Paid";
+            attendanceIndicator.className = "indicator indicator-blue";
+        }
+
+        tdsPercentDisplay.textContent = tdsMode.value === 'auto' ? "Auto" : (tdsPercentSlider.value + "%");
+
+        // Update Live Breakdown in Form
+        document.getElementById('liveBasic').textContent = formatCurrency(basicPay);
+        document.getElementById('liveHra').textContent = formatCurrency(hraPay);
+        document.getElementById('liveLta').textContent = formatCurrency(ltaPay);
+        document.getElementById('liveSpecial').textContent = formatCurrency(specialPay);
+
+        const liveOtRateEl = document.getElementById('liveOtRate');
+        if (liveOtRateEl) {
+            liveOtRateEl.innerHTML = `Rate: ${formatCurrency(otRate)}/hr<br>Pay: ${formatCurrency(otAmount)}`;
+        }
+
+        // Update Payslip Output
+        updatePayslipUI({
+            basicSalary: basicPay, 
+            hra: hraPay, 
+            lta: ltaPay, 
+            specialAllowance: specialPay,
+            otAmount, otHours,
+            pf, pt, esi: 0, tdsFinal,
+            employerPf: empPf,
+            tdsDetails: tdsResult,
+            totalGross: (ctc / 12), 
+            totalEarnings: totalEarningsValue, 
+            totalDeductions: displayTotalDeductions,
+            netSalary: netSalaryValue
+        });
+    }
+
+    function updatePayslipUI(data) {
+        // Text Fields
+        document.getElementById('outName').textContent = document.getElementById('employeeName').value || "N/A";
+        document.getElementById('outEmpCode').textContent = document.getElementById('employeeCode').value || "N/A";
+        document.getElementById('outDesignation').textContent = document.getElementById('designation').value || "N/A";
+        document.getElementById('outDoj').textContent = document.getElementById('doj').value || "N/A";
+        document.getElementById('outAccNo').textContent = document.getElementById('accNumber').value || "N/A";
+        document.getElementById('outBankName').textContent = document.getElementById('bankName').value || "N/A";
+        document.getElementById('outIfsc').textContent = document.getElementById('ifscCode').value || "N/A";
+
+        document.getElementById('outUan').textContent = document.getElementById('uanNumber').value || "N/A";
+        
+        const month = monthSelect.value;
+        const year = document.getElementById('yearSelect').value;
+        const customTitle = document.getElementById('customTitleOverride').value;
+        
+        document.getElementById('payslipTitle').textContent = customTitle ? customTitle : `PAYSLIP FOR THE MONTH OF ${month} ${year}`;
+        
+        const pDate = document.getElementById('paymentDate').value;
+        document.getElementById('outPaymentDate').textContent = pDate || "N/A";
+        document.getElementById('outFinalPaymentDate').textContent = pDate || "N/A";
+        const mode = document.getElementById('paymentMode').value;
+        document.getElementById('outPaymentMode').textContent = mode;
+
+        // Attendance
+        document.getElementById('outWorkingDays').textContent = totalWorkingDaysInput.value;
+        document.getElementById('outPresentDays').textContent = presentDaysInput.value;
+        document.getElementById('outLeaves').textContent = leaveApprovedDaysInput.value;
+        document.getElementById('outLopDays').textContent = lopDaysInput.value; 
+        document.getElementById('outPayableDays').textContent = payableDaysInput.value;
+        document.getElementById('outOTHeader').textContent = data.otHours;
+
+        // Amounts (Prorated based on attendance)
+        document.getElementById('outBasic').textContent = formatCurrency(data.basicSalary);
+        document.getElementById('outHra').textContent = formatCurrency(data.hra);
+        document.getElementById('outLta').textContent = formatCurrency(data.lta);
+        document.getElementById('outSpecial').textContent = formatCurrency(data.specialAllowance);
+        
+        document.getElementById('outPt').textContent = formatCurrency(data.pt);
+        document.getElementById('outPf').textContent = formatCurrency(data.pf);
+        document.getElementById('outTds').textContent = formatCurrency(data.tdsFinal);
+        document.getElementById('outEmployerPf').textContent = formatCurrency(data.employerPf);
+
+        // Special Rows
+        const otRow = document.getElementById('otRow');
+        if(data.otAmount > 0) {
+            otRow.classList.remove('hidden');
+            document.getElementById('outOtAmount').textContent = formatCurrency(data.otAmount);
+            document.getElementById('outOtHours').textContent = data.otHours;
+        } else {
+            otRow.classList.add('hidden');
+        }
+
+        const lopRow = document.getElementById('lopRow');
+        // Hidden in "Prorated Earnings" mode as it's already reflected in the earnings column components
+        lopRow.classList.add('hidden');
+
+        const esiRow = document.getElementById('esiRow');
+        if(data.esi > 0) {
+            esiRow.classList.remove('hidden');
+            document.getElementById('outEsi').textContent = formatCurrency(data.esi);
+        } else {
+            esiRow.classList.add('hidden');
+        }
+
+        // Totals
+        document.getElementById('outTotalGross').textContent = formatCurrency(data.totalGross);
+        document.getElementById('outTotalDeductions').textContent = formatCurrency(data.totalDeductions);
+        document.getElementById('outTotalEarnings').textContent = formatCurrency(data.totalEarnings);
+        document.getElementById('outNetSalary').textContent = formatCurrency(data.netSalary);
+        document.getElementById('outNetSalaryInWords').textContent = numberToWords(data.netSalary);
+    }
+
+    // Event Listeners
+    form.addEventListener('input', calculateEverything);
+    form.addEventListener('change', calculateEverything);
+    
+    // Prevent form from reloading page
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        calculateEverything();
+        // Scroll to preview on mobile
+        window.scrollTo({
+            top: document.querySelector('.preview-section').offsetTop,
+            behavior: 'smooth'
+        });
+    });
+    
+    basicPercentSlider.addEventListener('input', (e) => {
+        basicPercentInput.value = e.target.value;
+        basicPercentLabel.textContent = e.target.value + "%";
+        calculateEverything();
+    });
+
+    basicPercentInput.addEventListener('input', (e) => {
+        let val = parseInt(e.target.value);
+        if (val < 20) val = 20;
+        if (val > 70) val = 70;
+        basicPercentSlider.value = val;
+        basicPercentLabel.textContent = val + "%";
+        calculateEverything();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+        form.reset();
+        document.getElementById('yearSelect').value = "2026";
+        initialize();
+    });
+
+    // Print via Browser (Robust Isolated Iframe Method)
+    document.getElementById('printViaBrowser').addEventListener('click', () => {
+        const printArea = document.getElementById('print-area');
+        if (!printArea) return;
+
+        // Collect all styles to inject into the iframe
+        const styles = Array.from(document.styleSheets)
+            .map(sheet => {
+                try {
+                    return Array.from(sheet.cssRules).map(rule => rule.cssText).join('');
+                } catch (e) {
+                    return '';
+                }
+            })
+            .join('');
+
+        const iframe = document.createElement('iframe');
+        iframe.style.position = 'fixed';
+        iframe.style.right = '0';
+        iframe.style.bottom = '0';
+        iframe.style.width = '0';
+        iframe.style.height = '0';
+        iframe.style.border = '0';
+        
+        // Use srcdoc for modern browsers
+        iframe.srcdoc = `
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Print Payslip</title>
+                <style>
+                    ${styles}
+                    @page { size: A4; margin: 15mm; }
+                    body { margin: 0; padding: 20px; background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                    .payslip-wrapper { box-shadow: none !important; border: none !important; width: 100%; }
+                </style>
+            </head>
+            <body>
+                <div class="payslip-wrapper">
+                    ${printArea.innerHTML}
+                </div>
+            </body>
+            </html>
+        `;
+        
+        document.body.appendChild(iframe);
+
+        iframe.onload = () => {
+            // Give time for styles to apply
+            setTimeout(() => {
+                try {
+                    iframe.contentWindow.focus();
+                    iframe.contentWindow.print();
+                    
+                    // Remove iframe after print dialog is closed
+                    setTimeout(() => {
+                        document.body.removeChild(iframe);
+                    }, 1000);
+                } catch (err) {
+                    console.error("Iframe print error:", err);
+                    // Fallback to main window print if iframe fails
+                    window.print();
+                }
+            }, 500);
+        };
+    });
+
+    // Start
+    initialize();
+
+</script>
+
+</body>
+</html>
